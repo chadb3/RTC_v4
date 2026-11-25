@@ -143,5 +143,15 @@ namespace Ray_Tracer_Tests
             Matrix answer = new Matrix(new double[,] { { -6, 1, 6 }, { -8, 8, 6 }, { -7, -1, 1 } });
             Assert.Equal(answer, B);
         }
+        [Fact]
+        public void test_12_calculating_a_minor_of_a_3x3_matrix()
+        {
+            Matrix A = new Matrix(new double[,] { { 3, 5, 0 }, { 2, -1, -7 }, { 6, -1, 5 } });
+            Matrix B = Matrix.Submatrix(A, 1, 0);
+            double BDeterminant = Matrix.Determinant(B);
+            Assert.Equal(25, BDeterminant);
+            double AMinor = Matrix.Minor(A, 1, 0);
+            Assert.Equal(25, AMinor);
+        }
     }
 }

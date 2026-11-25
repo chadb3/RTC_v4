@@ -60,4 +60,4 @@ I’ll use it for:
 
 * Advice or clarification
 
-* Tab completion
+* Basic tab completion

@@ -8,15 +8,37 @@ namespace RTC_v4
 {
     public class Matrix
     {
+        /// <summary>
+        /// Matrix height
+        /// </summary>
         public int height { get; }
+        /// <summary>
+        /// Matrix width
+        /// </summary>
         public int width { get; }
+        /// <summary>
+        /// stores the matrix itself
+        /// usually square 4x4 or less
+        /// or 4x1 (vertical column)
+        /// </summary>
         public double[,] matrix { get; }
+        /// <summary>
+        /// Matrix Constructor - This one sets the height and width to set the values
+        /// of the matrix "later".
+        /// </summary>
+        /// <param name="height">height - number of rows</param>
+        /// <param name="width">width - number of cols</param>
         public Matrix(int height, int width)
         {
             this.height = height;
             this.width = width;
             matrix = new double[height, width];
         }
+        /// <summary>
+        /// Matrix Constructor - takes in a double[,] {{1,2,3},{3,2,1},{1,2,3}} directly 
+        /// and sets matrix = to it.
+        /// </summary>
+        /// <param name="matrixIn">takes in a double[,] {{1,2,3},{3,2,1},{1,2,3}}</param>
         public Matrix(double[,] matrixIn)
         {
             matrix=matrixIn;
@@ -46,7 +68,13 @@ namespace RTC_v4
         {
             return new Matrix(new double[,] { { 1, 0, 0, 0 }, { 0, 1, 0, 0 }, { 0, 0, 1, 0 }, { 0, 0, 0, 1 } });
         }
-
+        /// <summary>
+        /// Made to test if Matrix height and widith are equal
+        /// used 1 time so far to make a function look nicer.
+        /// </summary>
+        /// <param name="lMatrix"></param>
+        /// <param name="rMatrix"></param>
+        /// <returns>true or false</returns>
         private static bool _TestMatrixHeightWidth(Matrix lMatrix, Matrix rMatrix)
         {
             if (lMatrix.height == rMatrix.height && lMatrix.width == rMatrix.width)
@@ -56,6 +84,11 @@ namespace RTC_v4
                 return false;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="MatrixIn"></param>
+        /// <returns></returns>
         public static Matrix Transpose(Matrix MatrixIn)
         {
             Matrix ret = new Matrix(MatrixIn.width, MatrixIn.height);
@@ -88,7 +121,7 @@ namespace RTC_v4
         /// <param name="MatrixA"></param>
         /// <param name="row"></param>
         /// <param name="col"></param>
-        /// <returns></returns>
+        /// <returns>A new matrix reduced in dimensions and with the listed row and col removed/ignored</returns>
         public static Matrix Submatrix(Matrix MatrixA, int row, int col)
         {
             Matrix ret = new Matrix(MatrixA.width - 1, MatrixA.height - 1);
@@ -110,19 +143,12 @@ namespace RTC_v4
                         // Console.WriteLine($"y: {y_index} - x: {x_index} = {MatrixA[i,j]}");
                         ret[y_index,x_index] = MatrixA[i,j];
                     }
-                    // Debug print
-                    // if this is hit either i = row or j = col 
-                    //else
-                    //{
-                        //Console.WriteLine($"Skipped+[{i},{j}]");
-                    //}
                     //if not on the col then increase the index
                     // note this is after it gets set above
                     if (j != col)
                     {
                         x_index++;
                     }
-
                 }
                 // if not on the skip row increase the index
                 if (i != row)
@@ -135,7 +161,30 @@ namespace RTC_v4
             return ret;
         }
 
+        /// <summary>
+        /// minor: Computes the determinant of the input matrix (3x3)
+        /// </summary>
+        /// <param name="MatrixIn">Input: A 3x3 Matrix -> submatrix -> determinant</param>
+        /// <param name="row">row to exclude</param>
+        /// <param name="col">col to exclude</param>
+        /// <returns>A double - the determinant - of the input matrix (with the listed row and col removed)</returns>
+        public static double Minor(Matrix MatrixIn, int row, int col)
+        {
+            double ret = 0.0d;
+            Matrix B = Matrix.Submatrix(MatrixIn, row, col);
+            ret = Matrix.Determinant(B);
+            return ret;
+        }
 
+        /// <summary>
+        /// Multiplies two matrices, producing a new matrix that represents
+        /// the combined transformation.
+        ///
+        /// The left matrix column count must equal the right matrix row count.
+        /// </summary>
+        /// <param name="lMatrix">The left matrix</param>
+        /// <param name="rMatrix">The right matrix</param>
+        /// <returns>A new matrix containing the multiplication result.</returns>
         public static Matrix operator *(Matrix lMatrix, Matrix rMatrix)
         {
             // ret matrix needs to be the same as the r matrix if their dimensions match (l.columns==r.rows)
@@ -150,7 +199,6 @@ namespace RTC_v4
                     }
                 }
             }
-
             return RetMatrix;
         }
 
@@ -186,11 +234,22 @@ namespace RTC_v4
             return false;
         }
 
+        /// <summary>
+        /// Tests if 2 Matrices are not equal 
+        /// </summary>
+        /// <param name="lMatrix">The left matrix</param>
+        /// <param name="rMatrix">The right matrix</param>
+        /// <returns>True or False depending on if the matrices are not equal or not.</returns>
         public static bool operator !=(Matrix lMatrix, Matrix rMatrix)
         {
-
             return !(lMatrix == rMatrix);
         }
+
+        /// <summary>
+        /// The .Equals version of ==
+        /// </summary>
+        /// <param name="obj"></param>
+        /// <returns>True of False depending on Matrix equality</returns>
         public override bool Equals(object? obj)
         {
             if(obj is Matrix other)
