@@ -23,10 +23,10 @@ namespace Ray_Tracer_Tests
             //Console.WriteLine(m.matrix[0, 0]);
             //Console.WriteLine(m.matrix[1, 0]);
             //Console.WriteLine(m.matrix[2, 0]);
-            Assert.Equal(0,m.matrix[0, 0]);
-            for(int i =0;i<m.height;i++)
+            Assert.Equal(0, m.matrix[0, 0]);
+            for (int i = 0; i < m.height; i++)
             {
-                for(int j=0;j<m.width;j++)
+                for (int j = 0; j < m.width; j++)
                 {
                     Assert.Equal(0, m.matrix[i, j]);
                 }
@@ -36,7 +36,7 @@ namespace Ray_Tracer_Tests
         [Fact]
         public void Test_1_Constructing_and_Inspeting_a_4x4_Matrix()
         {
-            double[,] mat = new double[,] { { 1, 2, 3, 4 }, { 5.5,6.5,7.5,8.5},{9,10,11,12},{13.5,14.5,15.5,16.5} };
+            double[,] mat = new double[,] { { 1, 2, 3, 4 }, { 5.5, 6.5, 7.5, 8.5 }, { 9, 10, 11, 12 }, { 13.5, 14.5, 15.5, 16.5 } };
             Matrix M = new Matrix(mat);
             Assert.Equal(1, M[0, 0]);
             Assert.Equal(4, M[0, 3]);
@@ -53,8 +53,8 @@ namespace Ray_Tracer_Tests
             double[,] mat = new double[,] { { -3, 5 }, { 1, -2 } };
             Matrix M = new Matrix(mat);
             Assert.Equal(-3, M[0, 0]);
-            Assert.Equal(5, M[0,1]);
-            Assert.Equal(1,M[1,0]);
+            Assert.Equal(5, M[0, 1]);
+            Assert.Equal(1, M[1, 0]);
             Assert.Equal(-2, M[1, 1]);
         }
 
@@ -63,7 +63,7 @@ namespace Ray_Tracer_Tests
         {
             double[,] mat = new double[,] { { -3, 5, 0 }, { 1, -2, -7 }, { 0, 1, 1 } };
             Matrix M = new Matrix(mat);
-            Assert.Equal(-3,M[0, 0]);
+            Assert.Equal(-3, M[0, 0]);
             Assert.Equal(-2, M[1, 1]);
             Assert.Equal(1, M[2, 2]);
             Assert.Equal(5, M[0, 1]);
@@ -75,8 +75,8 @@ namespace Ray_Tracer_Tests
             double[,] mat1 = new double[,] { { 1, 2, 3, 4 }, { 5, 6, 7, 8 }, { 9, 8, 7, 6 }, { 5, 4, 3, 2 } };
             double[,] mat2 = new double[,] { { 1, 2, 3, 4 }, { 5, 6, 7, 8 }, { 9, 8, 7, 6 }, { 5, 4, 3, 2 } };
             Matrix A = new Matrix(mat1);
-            Matrix B= new Matrix(mat2);
-            Assert.Equal(A,B);
+            Matrix B = new Matrix(mat2);
+            Assert.Equal(A, B);
         }
 
         [Fact]
@@ -84,8 +84,8 @@ namespace Ray_Tracer_Tests
         {
             double[,] mat1 = new double[,] { { 1, 2, 3, 4 }, { 5, 6, 7, 8 }, { 9, 8, 7, 6 }, { 5, 4, 3, 2 } };
             double[,] mat2 = new double[,] { { 2, 3, 4, 5 }, { 6, 7, 8, 9 }, { 8, 7, 6, 5 }, { 4, 3, 2, 1 } };
-            Matrix M1= new Matrix(mat1);
-            Matrix M2= new Matrix(mat2);
+            Matrix M1 = new Matrix(mat1);
+            Matrix M2 = new Matrix(mat2);
             Assert.NotEqual(M1, M2);
         }
 
@@ -123,7 +123,7 @@ namespace Ray_Tracer_Tests
         {
             Matrix A = new Matrix(new double[,] { { 1, 5 }, { -3, 2 } });
             double ans = 17;
-            Assert.Equal(ans,Matrix.Determinant(A));
+            Assert.Equal(ans, Matrix.Determinant(A));
         }
 
         [Fact]
@@ -153,5 +153,25 @@ namespace Ray_Tracer_Tests
             double AMinor = Matrix.Minor(A, 1, 0);
             Assert.Equal(25, AMinor);
         }
+
+        [Fact]
+        public void test_13_calculating_a_cofactor_of_a_3x3_matrix_a()
+        {
+            Matrix A = new Matrix(new double[,] { { 3, 5, 0 }, { 2, -1, -7 }, { 6, -1, 5 } });
+            Assert.Equal(-12, Matrix.Minor(A, 0, 0));
+            Assert.Equal(-12, Matrix.Cofactor(A, 0, 0));
+            Assert.Equal(25, Matrix.Minor(A, 1, 0));
+            Assert.Equal(-25, Matrix.Cofactor(A, 1, 0));
+        }
+
+        /*[Fact]
+        public void test_14_calculating_the_determinant_of_a_3x3_matrix()
+        {
+            Matrix A = new Matrix(new double[,] { { 1, 2, 6 }, { -5, 8, -4 }, { 2, 6, 4 } });
+            Assert.Equal(56, Matrix.Cofactor(A, 0, 0));
+            Assert.Equal(12, Matrix.Cofactor(A, 0, 1));
+            Assert.Equal(-46, Matrix.Cofactor(A, 0, 2));
+            Assert.Equal(-196, Matrix.Determinant(A));
+        }*/
     }
 }

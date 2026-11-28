@@ -16,7 +16,7 @@ I am redoing this in hopes to use what I have learned during previous attempts.
 	* ✔ Inverting Matrices
 	* ✔ Determinants
 	* ✔ Sub-matrices
-	* Computing the matrix minors 
+	* ✔ Computing the matrix minors 
 	* Computing co-factors
 	* Determinants of larger matrices
 	* implementing inversion

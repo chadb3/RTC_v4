@@ -41,9 +41,9 @@ namespace RTC_v4
         /// <param name="matrixIn">takes in a double[,] {{1,2,3},{3,2,1},{1,2,3}}</param>
         public Matrix(double[,] matrixIn)
         {
-            matrix=matrixIn;
-            this.height=matrixIn.GetLength(0);
-            this.width=matrixIn.GetLength(1);
+            matrix = matrixIn;
+            this.height = matrixIn.GetLength(0);
+            this.width = matrixIn.GetLength(1);
         }
 
         /// <summary>
@@ -52,9 +52,9 @@ namespace RTC_v4
         /// <param name="heightIn"></param>
         /// <param name="widthIn"></param>
         /// <returns></returns>
-        public double this[int heightIn,int widthIn]
+        public double this[int heightIn, int widthIn]
         {
-            get => matrix[heightIn,widthIn];
+            get => matrix[heightIn, widthIn];
             set => matrix[heightIn, widthIn] = value;
         }
 
@@ -81,7 +81,7 @@ namespace RTC_v4
             {
                 return true;
             }
-                return false;
+            return false;
         }
 
         /// <summary>
@@ -96,9 +96,9 @@ namespace RTC_v4
             {
                 for (int j = 0; j < MatrixIn.width; j++)
                 {
-                    ret[j,i]= MatrixIn[i, j];
+                    ret[j, i] = MatrixIn[i, j];
                 }
-            } 
+            }
             return ret;
         }
 
@@ -109,7 +109,7 @@ namespace RTC_v4
         /// <returns>double</returns>
         public static double Determinant(Matrix TwoByTwo)
         {
-            double ret = TwoByTwo[0,0]*TwoByTwo[1,1]-TwoByTwo[0,1]*TwoByTwo[1,0];
+            double ret = TwoByTwo[0, 0] * TwoByTwo[1, 1] - TwoByTwo[0, 1] * TwoByTwo[1, 0];
             return ret;
         }
 
@@ -141,7 +141,7 @@ namespace RTC_v4
                     {
                         // Debug print
                         // Console.WriteLine($"y: {y_index} - x: {x_index} = {MatrixA[i,j]}");
-                        ret[y_index,x_index] = MatrixA[i,j];
+                        ret[y_index, x_index] = MatrixA[i, j];
                     }
                     //if not on the col then increase the index
                     // note this is after it gets set above
@@ -173,6 +173,29 @@ namespace RTC_v4
             double ret = 0.0d;
             Matrix B = Matrix.Submatrix(MatrixIn, row, col);
             ret = Matrix.Determinant(B);
+            return ret;
+        }
+        /// <summary>
+        /// This returns the "Minor" with the sign fipped depending on the 
+        /// position of the input row and col
+        /// if((row+col)==even then return the minor as is
+        /// else we negate it (the minor)
+        /// </summary>
+        /// <param name="MatrixIn">Matrix in</param>
+        /// <param name="row">row to exclude</param>
+        /// <param name="col">col to exclude</param>
+        /// <returns>returns a double</returns>
+        public static double Cofactor(Matrix MatrixIn, int row, int col)
+        {
+            double ret = 0.0d;
+            if ((row + col) % 2 == 0)
+            {
+                ret = Minor(MatrixIn, row, col);
+            }
+            else
+            {
+                ret = Minor(MatrixIn, row, col) * -1;
+            } 
             return ret;
         }
 
