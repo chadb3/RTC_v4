@@ -13,6 +13,7 @@ ClampColor(0.5);
 SameColorForEveryPixleTest();
 TestInitilzeMatrix();
 test_submatrix();
+det_test();
 
 return 0;
 static void test()
@@ -136,3 +137,10 @@ static void test_submatrix()
     Console.WriteLine(A[1, 0]);
 }
  
+static void det_test()
+{
+    //Matrix A = new Matrix(new double[,] { { -2, -8, 3, 5 }, { -3, 1, 7, 3 }, { 1, 2, -9, 6 }, { -6, 7, 7, -9 } });
+    Matrix A = new Matrix(new double[,] { { 1, 2, 6 }, { -5, 8, -4 }, { 2, 6, 4 } });
+    Console.WriteLine("Det Test\n\n");
+    Console.WriteLine(Matrix.Determinant(A));
+}

@@ -1,6 +1,7 @@
 ﻿using RTC_v4;
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Text;
 using Xunit.Sdk;
 
@@ -164,7 +165,7 @@ namespace Ray_Tracer_Tests
             Assert.Equal(-25, Matrix.Cofactor(A, 1, 0));
         }
 
-        /*[Fact]
+        [Fact]
         public void test_14_calculating_the_determinant_of_a_3x3_matrix()
         {
             Matrix A = new Matrix(new double[,] { { 1, 2, 6 }, { -5, 8, -4 }, { 2, 6, 4 } });
@@ -172,6 +173,17 @@ namespace Ray_Tracer_Tests
             Assert.Equal(12, Matrix.Cofactor(A, 0, 1));
             Assert.Equal(-46, Matrix.Cofactor(A, 0, 2));
             Assert.Equal(-196, Matrix.Determinant(A));
-        }*/
+        }
+
+        [Fact]
+        public void test_15_calculating_the_determinant_of_a_4x4_matrix()
+        {
+            Matrix A = new Matrix(new double[,] { { -2, -8, 3, 5 }, { -3, 1, 7, 3 }, { 1, 2, -9, 6 }, { -6, 7, 7, -9 } });
+            Assert.Equal(690, Matrix.Cofactor(A, 0, 0));
+            Assert.Equal(447,Matrix.Cofactor(A,0, 1));
+            Assert.Equal(210, Matrix.Cofactor(A, 0, 2));
+            Assert.Equal(51, Matrix.Cofactor(A, 0, 3));
+            Assert.Equal(-4071, Matrix.Determinant(A));
+        } 
     }
 }

@@ -107,9 +107,21 @@ namespace RTC_v4
         /// </summary> Returns the 2x2 Matrix determinant
         /// <param name="TwoByTwo"></param>
         /// <returns>double</returns>
-        public static double Determinant(Matrix TwoByTwo)
+        public static double Determinant(Matrix MatA)
         {
-            double ret = TwoByTwo[0, 0] * TwoByTwo[1, 1] - TwoByTwo[0, 1] * TwoByTwo[1, 0];
+            double ret = 0.0d;
+            if (MatA.height == 2 && MatA.width==2)
+            {
+                ret = MatA[0, 0] * MatA[1, 1] - MatA[0, 1] * MatA[1, 0];
+            }
+            else
+            {
+                for (int col = 0; col < MatA.width; col++)
+                {
+                    ret += MatA[0,col] * Cofactor(MatA, 0,col);
+                    Console.WriteLine(ret);
+                }
+            } 
             return ret;
         }
 
