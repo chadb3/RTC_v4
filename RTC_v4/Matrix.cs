@@ -103,10 +103,10 @@ namespace RTC_v4
         }
 
         /// <summary>
-        /// 
-        /// </summary> Returns the 2x2 Matrix determinant
-        /// <param name="TwoByTwo"></param>
-        /// <returns>double</returns>
+        /// Returns the determinant of a square matrix (2x2,3x3,4x4)
+        /// </summary>
+        /// <param name="MatA">Square Matrix Input</param>
+        /// <returns>returns a double representing the matrix determinant if it 0 it is not invertable</returns>
         public static double Determinant(Matrix MatA)
         {
             double ret = 0.0d;
@@ -212,6 +212,33 @@ namespace RTC_v4
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="MatrixIn">Takes in a Matrix to be inverted</param>
+        /// <returns>the Inverted Matrix M2</returns>
+        /// <exception cref="InvalidOperationException">if this is hit something is really wrong</exception>
+        public static Matrix Inverse(Matrix MatrixIn)
+        {
+            double c = 0;
+            if (Math.Abs(Determinant(MatrixIn)) < 0.00001)
+            {
+                Console.WriteLine("ERROR!!! - Matrix Not Invertable Error");
+                Console.WriteLine("ERROR!!! - Matrix Not Invertable Error");
+                throw new InvalidOperationException("Inverse Not possible!");
+            }
+            Matrix M2 = new Matrix(MatrixIn.height, MatrixIn.width);
+            for (int i = 0; i < MatrixIn.height; i++)
+            {
+                for (int j = 0; j < MatrixIn.width; j++)
+                {
+                    c=Cofactor(MatrixIn, i,j);
+                    M2[j,i] = c / Determinant(MatrixIn);
+                }
+            }
+            return M2;
+        }
+
+        /// <summary>
         /// Multiplies two matrices, producing a new matrix that represents
         /// the combined transformation.
         ///
@@ -239,7 +266,7 @@ namespace RTC_v4
 
         /// <summary>
         /// * summary was ai generated *
-        /// * asked ai for advise as "if (!(Math.Abs(lMatrix[i, j] - rMatrix[i, j]) <= 0.00001))" was ugly *
+        /// * asked ai for another way to write the following "if (!(Math.Abs(lMatrix[i, j] - rMatrix[i, j]) <= 0.00001))" as it was ugly *
         /// Determines whether two matrices have the same dimensions and element-wise values within an absolute
         /// tolerance of 1e-5.
         /// </summary>

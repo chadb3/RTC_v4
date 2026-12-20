@@ -19,7 +19,7 @@ I am redoing this in hopes to use what I have learned during previous attempts.
 	* ✔ Computing the matrix minors 
 	* ✔ Computing co-factors
 	* ✔ Determinants of larger matrices
-	* implementing inversion
+	* ✔ implementing inversion
 	* Chapter 3 - Putting it Together project
 
 * ✅ Looking to add Build and Test Status to the README.MD

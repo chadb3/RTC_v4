@@ -184,6 +184,82 @@ namespace Ray_Tracer_Tests
             Assert.Equal(210, Matrix.Cofactor(A, 0, 2));
             Assert.Equal(51, Matrix.Cofactor(A, 0, 3));
             Assert.Equal(-4071, Matrix.Determinant(A));
-        } 
+        }
+
+        [Fact]
+        public void test_16_Testing_an_invertible_matrix_for_invertibility()
+        {
+            Matrix A = new Matrix(new double[,] { { 6, 4, 4, 4 }, { 5, 5, 7, 6 }, { 4, -9, 3, -7 }, { 9, 1, 7, -6 } });
+            Assert.Equal(-2120, Matrix.Determinant(A));
+            // if the next line runs, then it doesn't fail!
+            Matrix B = Matrix.Inverse(A);
+        }
+
+        [Fact]
+        public void test_17_Testing_a_noninvertible_matrix_for_invertibility()
+        {
+            Matrix A = new Matrix(new double[,] { { -4, 2, -2, -3 }, { 9, 6, 2, 6 }, { 0, -5, 1, -5 }, { 0, 0, 0, 0 } });
+            Assert.Equal(0, Matrix.Determinant(A));
+            Assert.Throws<InvalidOperationException>(() => Matrix.Inverse(A));
+        }
+
+        [Fact]
+        public void test_18_Calculating_the_inverse_of_a_matrix()
+        {
+            double ep = 0.00001d;
+            Matrix A = new Matrix(new double[,] { { -5, 2, 6, -8 }, { 1, -5, 1, 8 }, { 7, 7, -6, -7 }, { 1, -3, 7, 4 } });
+            Matrix B = Matrix.Inverse(A);
+            Assert.Equal(532, Matrix.Determinant(A));
+            Assert.Equal(-160, Matrix.Cofactor(A, 2, 3));
+            // Note the below failed until i added the .0d to the lower fraction.
+            Assert.Equal(-160 / 532.0d, B[3, 2]);
+            //Assert.True(Math.Abs(-160 / 532 - B[3,2]) < 0.0001);
+            Assert.Equal(105, Matrix.Cofactor(A, 3, 2));
+            Assert.Equal(105 / 532.0d, B[2, 3]);
+            //ok matrix test
+            //Assert.Equal(0.21805d, B[0, 0]);
+            Assert.True(Math.Abs(0.21805 - B[0, 0]) < 0.00001d);
+            Assert.True(Math.Abs(0.45113 - B[0, 1]) < 0.00001d);
+            Assert.True(Math.Abs(0.24060 - B[0, 2]) < ep);
+            Assert.True(Math.Abs(-0.04511 - B[0, 3]) < ep);
+            // I'll just pick a couple "random" indexes to test...
+            Assert.True(Math.Abs(-0.05263 - B[2, 2]) < ep);
+            Assert.True(Math.Abs(0.30639 - B[3, 3]) < ep);
+        }
+
+        [Fact]
+        public void test_19_Calculating_the_inverse_of_another_matrix()
+        {
+            Matrix A = new Matrix(new double[,] { { 8, -5, 9, 2 }, { 7, 5, 6, 1 }, { -6, 0, 9, 6 }, { -3, 0, -9, -4 } });
+            Matrix B = Matrix.Inverse(A);
+            Matrix result = new Matrix(new double[,] { 
+                { -.15385d, -.15385d, -.28205d, -.53846d }, 
+                { -0.07692d, 0.12308d, 0.02564d, 0.03077d }, 
+                { 0.35897d, 0.35897d, 0.43590d, 0.92308d }, 
+                { -.69231d, -.69231d, -.76923d, -1.92308d } });
+            Assert.Equal(result, B);
+        }
+
+        [Fact]
+        public void test_20_Calculating_the_inverse_of_a_3rd_matrix()
+        {
+            Matrix A = new Matrix(new double[,] { { 9, 3, 0, 9 }, { -5, -2, -6, -3 }, { -4, 9, 6, 4 }, { -7, 6, 6, 2 } });
+            Matrix B = Matrix.Inverse(A);
+            Matrix results = new Matrix(new double[,] {
+                {-0.04074d,-0.07778d,0.14444d,-0.22222 },
+                {-0.07778d,0.03333d,0.36667d,-0.33333d },
+                {-0.02901d,-0.14630d,-0.10926d,0.12963d },
+                {0.17778d,0.06667d,-0.26667d,0.33333d } });
+            Assert.Equal(results, B);
+        }
+
+        [Fact]
+        public void test_21_Multiplying_a_product_by_its_inverse()
+        {
+            Matrix A = new Matrix(new double[,] { { 3, -9, 7, 3 }, { 3, -8, 2, -9 }, { -4, 4, 4, 1 }, { -6, 5, -1, 1 } });
+            Matrix B = new Matrix(new double[,] { { 8, 2, 2, 2 }, { 3, -1, 7, 0 }, { 7, 0, 5, 4 }, { 6, -2, 0, 5 } });
+            Matrix C = A * B;
+            Assert.Equal(C * Matrix.Inverse(B), A);
+        }
     }
 }

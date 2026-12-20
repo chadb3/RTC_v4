@@ -14,6 +14,7 @@ SameColorForEveryPixleTest();
 TestInitilzeMatrix();
 test_submatrix();
 det_test();
+quick_inv_test();
 
 return 0;
 static void test()
@@ -143,4 +144,12 @@ static void det_test()
     Matrix A = new Matrix(new double[,] { { 1, 2, 6 }, { -5, 8, -4 }, { 2, 6, 4 } });
     Console.WriteLine("Det Test\n\n");
     Console.WriteLine(Matrix.Determinant(A));
+}
+
+static void quick_inv_test()
+{
+    Matrix A = new Matrix(new double[,] { { -5, 2, 6, -8 }, { 1, -5, 1, 8 }, { 7, 7, -6, -7 }, { 1, -3, 7, 4 } });
+    Matrix B = Matrix.Inverse(A);
+    Console.WriteLine(B[0,0]);
+    Console.WriteLine(B[3, 3]);
 }
