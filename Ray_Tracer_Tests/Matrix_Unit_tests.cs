@@ -261,5 +261,38 @@ namespace Ray_Tracer_Tests
             Matrix C = A * B;
             Assert.Equal(C * Matrix.Inverse(B), A);
         }
+
+        /// <summary>
+        /// Test asserts that the inverse of an identity matrix is the identity matrix.
+        /// </summary>
+        [Fact]
+        public void test_22_putting_it_together_01_invert_identity_matrix()
+        {
+            Matrix A = Matrix.Identity();
+            Matrix B = Matrix.Inverse(A);
+            Matrix Result = Matrix.Identity();
+            Assert.Equal(Result, B);
+        }
+
+        /// <summary>
+        /// Asserts that a Matrix * its inverse is the identity matrix.
+        /// </summary>
+        [Fact]
+        public void test_23_putting_it_together_02_multiply_a_matrix_by_inverse()
+        {
+            // A is a known invertible matrix from above examples.
+            Matrix A = new Matrix(new double[,] { { 9, 3, 0, 9 }, { -5, -2, -6, -3 }, { -4, 9, 6, 4 }, { -7, 6, 6, 2 } });
+            Matrix B = Matrix.Inverse(A);
+            Matrix result = Matrix.Identity();
+            Assert.Equal(result, A * B);
+        }
+        /// <summary>
+        /// tests the inverse of the transpose and the transpose of the inverse. 
+        /// </summary>
+        [Fact]
+        public void test_24_putting_it_together_03_difference_between_inverse_and_transpose()
+        {
+            Matrix A = new Matrix(new double[,] { { 9, 3, 0, 9 }, { -5, -2, -6, -3 }, { -4, 9, 6, 4 }, { -7, 6, 6, 2 } });
+        }
     }
 }
