@@ -251,17 +251,26 @@ namespace RTC_v4
         {
             // ret matrix needs to be the same as the r matrix if their dimensions match (l.columns==r.rows)
             Matrix RetMatrix = new Matrix(lMatrix.height, lMatrix.width);
-            if (lMatrix.height == rMatrix.width && rMatrix.width == 4)
+            if (lMatrix.width == rMatrix.height && rMatrix.height == 4) // old testing: if (lMatrix.height == rMatrix.width && rMatrix.width == 4)
             {
-                for (int row = 0; row < lMatrix.height; row++)
+                for (int row = 0; row < rMatrix.height; row++) //was lmatrix
                 {
-                    for (int col = 0; col < lMatrix.width; col++)
+                    for (int col = 0; col < rMatrix.width; col++) //was lmatrix
                     {
                         RetMatrix[row, col] = lMatrix[row, 0] * rMatrix[0, col] + lMatrix[row, 1] * rMatrix[1, col] + lMatrix[row, 2] * rMatrix[2, col] + lMatrix[row, 3] * rMatrix[3, col];
                     }
                 }
             }
             return RetMatrix;
+        }
+
+        public static RTTuple operator *(Matrix lMatrix, RTTuple rTuple)
+        {
+            RTTuple ret;
+            Matrix TupletoMatrix = new Matrix(new double[,] { { rTuple.x }, { rTuple.y }, { rTuple.z }, { rTuple.w } });
+            Matrix MultResult = lMatrix * TupletoMatrix;
+            ret = new RTTuple(MultResult[0, 0], MultResult[1, 0], MultResult[2, 0], MultResult[3, 0]);
+            return ret;
         }
 
         /// <summary>

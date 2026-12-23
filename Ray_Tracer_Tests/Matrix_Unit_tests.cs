@@ -287,12 +287,43 @@ namespace Ray_Tracer_Tests
             Assert.Equal(result, A * B);
         }
         /// <summary>
-        /// tests the inverse of the transpose and the transpose of the inverse. 
+        /// tests the inverse of the transpose and the transpose of the inverse.
+        /// Asserts that (inv(transpose(A))) == transpose(inv(A))
         /// </summary>
         [Fact]
         public void test_24_putting_it_together_03_difference_between_inverse_and_transpose()
         {
             Matrix A = new Matrix(new double[,] { { 9, 3, 0, 9 }, { -5, -2, -6, -3 }, { -4, 9, 6, 4 }, { -7, 6, 6, 2 } });
+            Assert.Equal(Matrix.Inverse(Matrix.Transpose(A)), Matrix.Transpose(Matrix.Inverse(A)));
         }
+
+        /// <summary>
+        /// skipped test, and I didn't have the functionality for Matrix x RTTuple.
+        /// need to add the behavior
+        /// treate the tuple as a veticle matrix.
+        /// </summary>
+        [Fact]
+        public void accidently_skipped_test_A_matrix_multiplied_by_a_tuple()
+        {
+            Matrix A = new Matrix(new double[,] { { 1, 2, 3, 4 }, { 2, 4, 4, 2 }, { 8, 6, 4, 1 }, { 0, 0, 0, 1 } });
+            RTTuple b = new RTTuple(1, 2, 3, 1);
+            Assert.Equal(new RTTuple(18, 24, 33, 1), A * b);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [Fact]
+        public void test_25_putting_it_together_04_multiply_changed_id_matrix_by_a_tuple()
+        {
+            Matrix A = Matrix.Identity();
+            RTTuple b = new RTTuple(1, 2, 3, 1);
+            A[0,0] = 5;
+            RTTuple result = new RTTuple(5, 2, 3, 1);
+            Assert.NotEqual(b, A * b);
+            Assert.Equal(result, A * b);
+        }
+
+     
     }
 }

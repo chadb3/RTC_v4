@@ -8,22 +8,8 @@ I am redoing this in hopes to use what I have learned during previous attempts.
 
 ## Current Status
 
-- [ ] Chapter 3 - Matrices
-	* ✔ Creating the Matrix
-	* ✔ Multiplying Matrices
-	* ✔ Identity Matrix
-	* ✔ Transposing Matrices
-	* ✔ Inverting Matrices
-	* ✔ Determinants
-	* ✔ Sub-matrices
-	* ✔ Computing the matrix minors 
-	* ✔ Computing co-factors
-	* ✔ Determinants of larger matrices
-	* ✔ implementing inversion
-	* Chapter 3 - Putting it Together project
+* [ ] Chapter 4 - Matrix Transformations
 
-* ✅ Looking to add Build and Test Status to the README.MD
-	* ✔ Looking into separating build and test into individual tests.
 
 ## Completed Objectives 
 
@@ -50,6 +36,23 @@ I am redoing this in hopes to use what I have learned during previous attempts.
 	* ✔️ Implements a Canvas to save the scene
 	* ✔️ Uses .ppm format
 	* ✔ End of Chapter 2 Project implemented that graphs the trajectory of projectile implemented in chapter 1.
+	
+* ✅ Chapter 3 - Matrices
+	* ✔ Creating the Matrix
+	* ✔ Multiplying Matrices
+	* ✔ Identity Matrix
+	* ✔ Transposing Matrices
+	* ✔ Inverting Matrices
+	* ✔ Determinants
+	* ✔ Sub-matrices
+	* ✔ Computing the matrix minors 
+	* ✔ Computing co-factors
+	* ✔ Determinants of larger matrices
+	* ✔ implementing inversion
+	* ✔ Chapter 3 - Putting it Together project
+
+* ✅ Looking to add Build and Test Status to the README.MD
+	* ✔ Looking into separating build and test into individual tests.
 
 
 ## AI usage
