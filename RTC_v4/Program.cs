@@ -11,6 +11,12 @@ loop_and_array_behavior_testing();
 Canvas2();
 ClampColor(0.5);
 SameColorForEveryPixleTest();
+TestInitilzeMatrix();
+test_submatrix();
+det_test();
+quick_inv_test();
+test_Matrix_mult_Tuple();
+test_modified_identity_matrix_times_tuple();
 
 return 0;
 static void test()
@@ -113,4 +119,57 @@ static void SameColorForEveryPixleTest()
     //c.CanvasToPPM("firstImage");
     //Confirmed the above works
     //it will output to RTC_v4 > RTC_v4 > bin > Debug > net10.0 
+}
+
+static void TestInitilzeMatrix()
+{
+    Matrix m = new Matrix(3, 2);
+    Console.WriteLine("Matrix Test");
+    Console.WriteLine(m.matrix[0, 0]);
+    Console.WriteLine(m.matrix[1, 0]);
+    Console.WriteLine(m.matrix[2, 0]);
+    m[0, 0] = Math.PI;
+    Console.WriteLine(m[0, 0]);
+}
+
+static void test_submatrix()
+{
+    Console.WriteLine("test_submatrix\n");
+    Matrix A = new Matrix(new double[,] { { 1, 5, 0 }, { -3, 2, 7 }, { 0, 6, -3 } });
+    Matrix B = Matrix.Submatrix(A, 0, 2);
+    Console.WriteLine(A[1, 0]);
+}
+ 
+static void det_test()
+{
+    //Matrix A = new Matrix(new double[,] { { -2, -8, 3, 5 }, { -3, 1, 7, 3 }, { 1, 2, -9, 6 }, { -6, 7, 7, -9 } });
+    Matrix A = new Matrix(new double[,] { { 1, 2, 6 }, { -5, 8, -4 }, { 2, 6, 4 } });
+    Console.WriteLine("Det Test\n\n");
+    Console.WriteLine(Matrix.Determinant(A));
+}
+
+static void quick_inv_test()
+{
+    Matrix A = new Matrix(new double[,] { { -5, 2, 6, -8 }, { 1, -5, 1, 8 }, { 7, 7, -6, -7 }, { 1, -3, 7, 4 } });
+    Matrix B = Matrix.Inverse(A);
+    Console.WriteLine(B[0,0]);
+    Console.WriteLine(B[3, 3]);
+}
+
+static void test_Matrix_mult_Tuple()
+{
+    Console.WriteLine("Matrix x Tuple");
+    Matrix A = new Matrix(new double[,] { { 1, 2, 3, 4 }, { 2, 4, 4, 2 }, { 8, 6, 4, 1 }, { 0, 0, 0, 1 } });
+    RTTuple b = new RTTuple(1, 2, 3, 1);
+    Console.WriteLine(A * b);
+}
+
+static void test_modified_identity_matrix_times_tuple()
+{
+    Console.WriteLine("Matrix x Tuple");
+    Matrix A = Matrix.Identity();
+    A[0, 0] = 5d;
+    RTTuple b = new RTTuple(1, 2, 3, 1);
+    RTTuple c = A * b;
+    Console.Write(c);
 }
