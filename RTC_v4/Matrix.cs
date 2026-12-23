@@ -119,7 +119,7 @@ namespace RTC_v4
                 for (int col = 0; col < MatA.width; col++)
                 {
                     ret += MatA[0,col] * Cofactor(MatA, 0,col);
-                    Console.WriteLine(ret);
+                    //Console.WriteLine(ret);
                 }
             } 
             return ret;
