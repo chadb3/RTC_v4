@@ -299,11 +299,10 @@ namespace Ray_Tracer_Tests
 
         /// <summary>
         /// skipped test, and I didn't have the functionality for Matrix x RTTuple.
-        /// need to add the behavior
-        /// treate the tuple as a veticle matrix.
+        /// Added later. no other tests need this until the very end. 
         /// </summary>
         [Fact]
-        public void accidently_skipped_test_A_matrix_multiplied_by_a_tuple()
+        public void accidentally_skipped_test_A_matrix_multiplied_by_a_tuple()
         {
             Matrix A = new Matrix(new double[,] { { 1, 2, 3, 4 }, { 2, 4, 4, 2 }, { 8, 6, 4, 1 }, { 0, 0, 0, 1 } });
             RTTuple b = new RTTuple(1, 2, 3, 1);
@@ -311,7 +310,11 @@ namespace Ray_Tracer_Tests
         }
 
         /// <summary>
-        /// 
+        ///  book asks a what if question
+        ///  if a Identity Matrix x Tuple = Tuple
+        ///  then what if you change one value of the Identity Matrix?
+        ///  then it will get multiplied by that value on that row.
+        ///  I change [0,0] from 1 to 5 and the tuple gets multiplied by 5
         /// </summary>
         [Fact]
         public void test_25_putting_it_together_04_multiply_changed_id_matrix_by_a_tuple()
@@ -322,6 +325,9 @@ namespace Ray_Tracer_Tests
             RTTuple result = new RTTuple(5, 2, 3, 1);
             Assert.NotEqual(b, A * b);
             Assert.Equal(result, A * b);
+            // also skipped by accident so I am testing it here.
+            // Asserts that a Identity Matrix x Tuple = Tuple
+            Assert.Equal(result, Matrix.Identity() * result);
         }
 
      
