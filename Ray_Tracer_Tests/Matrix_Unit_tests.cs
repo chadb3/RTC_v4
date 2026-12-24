@@ -314,7 +314,7 @@ namespace Ray_Tracer_Tests
         ///  if a Identity Matrix x Tuple = Tuple
         ///  then what if you change one value of the Identity Matrix?
         ///  then it will get multiplied by that value on that row.
-        ///  I change [0,0] from 1 to 5 and the tuple gets multiplied by 5
+        ///  I change [0,0] from 1 to 5 and the tuple's "x" gets multiplied by 5
         /// </summary>
         [Fact]
         public void test_25_putting_it_together_04_multiply_changed_id_matrix_by_a_tuple()
