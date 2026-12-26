@@ -17,6 +17,7 @@ det_test();
 quick_inv_test();
 test_Matrix_mult_Tuple();
 test_modified_identity_matrix_times_tuple();
+quick_matrix_translation_test();
 
 return 0;
 static void test()
@@ -172,4 +173,12 @@ static void test_modified_identity_matrix_times_tuple()
     RTTuple b = new RTTuple(1, 2, 3, 1);
     RTTuple c = A * b;
     Console.Write(c);
+}
+
+static void quick_matrix_translation_test()
+{
+    Matrix transform = Matrix.Translation(5, -3, 2);
+    RTTuple v = RTTuple.vector(-3, 4, 5);
+    Console.WriteLine("Translation of Vector Test");
+    Console.WriteLine(transform * v);
 }

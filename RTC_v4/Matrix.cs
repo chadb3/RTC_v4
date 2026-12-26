@@ -238,6 +238,15 @@ namespace RTC_v4
             return M2;
         }
 
+        public static Matrix Translation(Double x, Double y, Double z)
+        {
+            Matrix ret = Matrix.Identity();
+            ret[0, 3] = x;
+            ret[1, 3] = y;
+            ret[2,3] = z;
+            return ret;
+        }
+
         /// <summary>
         /// Multiplies two matrices, producing a new matrix that represents
         /// the combined transformation.
