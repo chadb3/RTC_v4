@@ -9,7 +9,12 @@ I am redoing this in hopes to use what I have learned during previous attempts.
 ## Current Status
 
 * [ ] Chapter 4 - Matrix Transformations
-
+	* ✔️ Matrix Translation
+	* Scaling
+	* Rotation
+	* Shearing
+	* Chaining Transformations
+	* Chapter 4 Putting it Together
 
 ## Completed Objectives 
 
@@ -49,7 +54,7 @@ I am redoing this in hopes to use what I have learned during previous attempts.
 	* ✔ Computing co-factors
 	* ✔ Determinants of larger matrices
 	* ✔ implementing inversion
-	* ✔ Chapter 3 - Putting it Together project
+	* ✔ Chapter 3 - Putting it Together (Unit Tests at the end of Matrix section)
 
 * ✅ Looking to add Build and Test Status to the README.MD
 	* ✔ Looking into separating build and test into individual tests.
@@ -57,7 +62,7 @@ I am redoing this in hopes to use what I have learned during previous attempts.
 
 ## AI usage
 
-For this project, I only intend to use AI for lightweight assistance — similar to how Google was used to find discussions before AI‑generated answers.
+As this project is a challenge, I only intend to use AI for lightweight assistance — similar to how Google was used to find discussions before AI‑generated answers.
 
 I’ll use it for:
 
