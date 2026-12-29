@@ -10,7 +10,7 @@ I am redoing this in hopes to use what I have learned during previous attempts.
 
 * [ ] Chapter 4 - Matrix Transformations
 	* ✔️ Matrix Translation
-	* Scaling
+	* ✔️ Scaling
 	* Rotation
 	* Shearing
 	* Chaining Transformations
@@ -22,15 +22,16 @@ I am redoing this in hopes to use what I have learned during previous attempts.
 	* ✔️ Created GitHub Repo and performed initial push using Visual Studio.
 	* ✔️ Confirm C# works with a "Hello, World!"
 
-* ✅ (starting) unit tests project
+* ✅  Added unit tests project
 	* ✔️ Created Unit Test Project
 	* ✔️ Linked Main Program
 	* ✔️ Successfully ran first unit test
 
-* ✅ looking into GitHub actions to run tests on push
+* ✅ Added GitHub actions to run tests on push
 	* ✔️ Used AI to create "build-and-test.yml" and to resolve warnings
 	* ✔️ Successfully ran GitHub Actions on pushes
 	* ✔️ Successfully runs tests on Ubuntu-24.04, Ubuntu-26.06, and windows-latest
+	* ✔ Added separating "build" and "test" into individual tests.
 	
 * ✅ Chapter 1 - Tuples
 	* ✔️ Tuple math operations implemented and tested
@@ -55,10 +56,6 @@ I am redoing this in hopes to use what I have learned during previous attempts.
 	* ✔ Determinants of larger matrices
 	* ✔ implementing inversion
 	* ✔ Chapter 3 - Putting it Together (Unit Tests at the end of Matrix section)
-
-* ✅ Looking to add Build and Test Status to the README.MD
-	* ✔ Looking into separating build and test into individual tests.
-
 
 ## AI usage
 

@@ -219,11 +219,11 @@ namespace RTC_v4
         /// <exception cref="InvalidOperationException">if this is hit something is really wrong</exception>
         public static Matrix Inverse(Matrix MatrixIn)
         {
-            double c = 0;
+            double c = 0.0d;
             if (Math.Abs(Determinant(MatrixIn)) < 0.00001)
             {
                 Console.WriteLine("ERROR!!! - Matrix Not Invertable Error");
-                Console.WriteLine("ERROR!!! - Matrix Not Invertable Error");
+                Console.WriteLine("Check Matrix.Inverse(MatrixIn)");
                 throw new InvalidOperationException("Inverse Not possible!");
             }
             Matrix M2 = new Matrix(MatrixIn.height, MatrixIn.width);
@@ -238,12 +238,37 @@ namespace RTC_v4
             return M2;
         }
 
-        public static Matrix Translation(Double x, Double y, Double z)
+        /// <summary>
+        /// The Translation Matrix
+        /// === Does Not Work On Vectors ===
+        /// </summary>
+        /// <param name="x">[0,3] = x - value</param>
+        /// <param name="y">[1,3] = y - value</param>
+        /// <param name="z">[2,3] = z - value</param>
+        /// <returns>Returns a Translation Matrix</returns>
+        public static Matrix Translation(double x, double y, double z)
         {
             Matrix ret = Matrix.Identity();
             ret[0, 3] = x;
             ret[1, 3] = y;
             ret[2,3] = z;
+            return ret;
+        }
+
+        /// <summary>
+        /// The Scaling Matrix
+        /// allows you to scale an object
+        /// </summary>
+        /// <param name="x">[0,0] = x</param>
+        /// <param name="y">[1,1] = y</param>
+        /// <param name="z">[2,2] = z</param>
+        /// <returns>Returns the Scaling Matrix based of x,y,z inputs</returns>
+        public static Matrix Scaling(double x, double y, double z)
+        {
+            Matrix ret = Matrix.Identity();
+            ret[0, 0] = x;
+            ret[1, 1] = y;
+            ret[2,2] = z;
             return ret;
         }
 
